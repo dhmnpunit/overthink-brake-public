@@ -2,11 +2,11 @@
 
 **Can one AI tell when another has finished thinking?** On GMI Cloud, NVIDIA Nemotron 3.5 Decision reads a reasoning model’s latest work and chooses an answer or “not yet.”
 
-[Open the demo file](demo/index.html) · [Results](#results) · [Verify offline](#verify-offline) · [Host the demo](#host-the-demo)
+[**Play the demo**](https://overthink-brake.vercel.app/) · [Compare strategies](https://overthink-brake.vercel.app/#compare) · [Results](#results) · [Verify offline](#verify-offline) · [Host the demo](#host-the-demo)
 
-On GitHub, use **Download raw file** on `demo/index.html`, then open the downloaded file in a browser. Everything runs offline. No sign-in, API key, installation or model download.
+No sign-in, API key or installation needed. For offline use, select **Download raw file** on [demo/index.html](demo/index.html) and open it in a browser.
 
-[![Replay of question 9594 showing both paths arriving at the correct answer E](demo/preview.png)](demo/index.html)
+[![Replay of question 9594 showing both paths arriving at the correct answer E](demo/preview.png)](https://overthink-brake.vercel.app/)
 
 ## A 30-second tour
 
