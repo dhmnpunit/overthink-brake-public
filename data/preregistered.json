@@ -1,0 +1,34 @@
+{
+  "written": "before any full-run request, from the 20-question pilot in runs/pilot",
+  "questions": "data/full_questions.json: 200 MMLU-Pro test questions (100 math, 100 physics), seed 20261219, none from the pilot",
+  "thinker": {
+    "model": "XiaomiMiMo/MiMo-V2.6-Flash",
+    "max_tokens": 8000,
+    "prompt": "same as the pilot (scripts/run_thinker.py prompt_for)",
+    "runs": "one run per question, streaming, every thinking chunk saved with its arrival time"
+  },
+  "baseline": "the same model and questions with reasoning_effort set to low",
+  "brake": {
+    "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    "question": "one choice question per check: which option the reasoning has settled on (A-J), or not_yet",
+    "evidence": "the question, its options and the last 2,500 characters of thinking",
+    "recorded": "a check every 1,000 characters of thinking, so other schedules can be shown afterwards",
+    "headline_schedule": "only checks at 4,000, 6,000, 8,000, ... characters of thinking (start after 3,000, every 2nd)",
+    "headline_rule": "stop at the first check where the top option, not counting not_yet, has probability >= 0.90; the answer is that option"
+  },
+  "accounting": [
+    "thinking tokens only; the answer text after the thinking is left out on both sides",
+    "the brake pays for every check it sends, at $0.05 per 1M input tokens",
+    "thinking costs $0.28 per 1M tokens (GMI model list)",
+    "no check at the very end of the thinking, since the stream is over by then",
+    "a check runs alongside the thinking; the stop happens when its reply arrives"
+  ],
+  "report": [
+    "right answers with and without the brake",
+    "thinking tokens and thinking seconds saved",
+    "net dollars saved after the brake's checks",
+    "the same numbers for the low-effort baseline",
+    "every question where an early stop changed the answer, and whether it got better or worse",
+    "how much of the saving comes from the few longest runs"
+  ]
+}

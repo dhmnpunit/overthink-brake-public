@@ -1,0 +1,33 @@
+# Secrets: the API key lives only in the GMI_API_KEY environment variable
+.env
+.env.*
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Local publishing and new example traces
+/dist/
+/overthink-brake.zip
+/runs/example/
+
+# Keep local diagnostics, logs, archives and future runs out of releases.
+/runs/*.json
+/runs/pilot/
+*.error.json
+*.log
+*.zip
+*.pem
+*.p12
+*.pfx
+*.crt
+*.env
+/.vercel/
+/.idea/
+/.vscode/
