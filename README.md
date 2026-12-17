@@ -11,10 +11,16 @@ No sign-in, API key or installation needed. For offline use, select **Download r
 ## A 30-second tour
 
 1. Press **Play run**. In [physics question 9594](runs/full/MiMo-V2.6-Flash/9594.json), MiMo eventually answered E after 20,164 thinking tokens. At about 6,088 tokens, [Nemotron already picked E](runs/full/brake/MiMo-V2.6-Flash/9594.json) with 90.36% probability. Both answers match the key. This is an unusually large saving.
-2. Open **Inspect the question** to see the options, a reasoning excerpt and the sequence of decisions. Drag the timeline to revisit the stop.
+2. Step through the decisions with the arrows beside the timeline. In the opening example, E goes from 36.4% on check five to 90.4% on check six. Open **What Nemotron saw** to inspect the problem, options and reasoning prefix. The bars show the leading option, “not yet” and all remaining options combined. The clock and check latency come from the recordings.
 3. Select **Results** for all 200 questions. Try other thresholds, download the per-question CSV, then **Replay a mistake** to see a stop that cost a correct answer.
 
 The two sides replay **one recorded stream**. We made real Nemotron requests against prefixes of that stream afterwards. The player shows selected excerpts from the recorded reasoning as their timestamps arrive. The counters interpolate between recorded samples. We did not cancel a live request or measure a reduction in a provider invoice.
+
+## Challenge Nemotron
+
+Select **Challenge** to play three questions separate from the seven replays. At each checkpoint, read the excerpt or expand the same 2,500 characters Nemotron saw. Select an answer and apply the brake, or let MiMo keep thinking. Waiting past the final checkpoint accepts MiMo’s final answer.
+
+Correct answers win, with fewer estimated thinking tokens breaking a tie. A human stop is charged at the same recorded reply time as a model stop at that checkpoint. Reading time does not count. The score is local to this page and has no effect on benchmark results. This is an informal game with selected examples.
 
 ## Results
 
@@ -181,6 +187,7 @@ Share the site root for the opening replay, or append a fragment for a specific 
 
 | Fragment | Recorded example |
 |---|---|
+| `#challenge` | Play three rounds against recorded decisions |
 | `#run-9594` | Correct answer kept |
 | `#run-8011` | Timeout recovery |
 | `#run-9285` | Gravitational redshift |

@@ -135,31 +135,178 @@ table,thead{font-size:12px}
 th,td{padding:10px 3px}
 th:first-child{width:31%}
 }
+[hidden]{display:none!important}
+nav a{padding:10px 0;font-weight:500}
+nav a[aria-current]{color:var(--green);box-shadow:inset 0 -2px}
+nav a:last-child{display:block}
+#desk{display:grid;grid-template-columns:2fr 1fr;border-top:1px solid var(--line)}
+.lanes{border:0}
+#monitor{padding:16px 20px;border-left:1px solid var(--line);font-variant-numeric:tabular-nums}
+#monitor .row{margin:0 0 9px;gap:4px}
+#signal{font-size:22px;font-weight:550;letter-spacing:-.03em;color:var(--green)}
+.bar{display:grid;align-items:center;grid-template-columns:58px 1fr 50px;gap:7px;font-size:13px;margin:7px 0}
+.bar span:last-child{text-align:right}
+.rail{height:8px;background:#e0e4db;position:relative}
+.rail i{display:block;height:100%;background:#829288}
+.bar:first-child i{background:var(--green)}
+.bar:first-child .rail:after{content:"";position:absolute;left:90%;top:-3px;height:14px;width:1px;background:var(--ink)}
+#legend{font-size:12px}
+#metrics{font-size:13px;line-height:1.7;margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+#metrics div{display:flex;justify-content:space-between;gap:8px}
+#metrics b{font-weight:550}
+#stepper{display:flex;gap:6px}
+#stepper button{padding:6px 10px;min-width:44px}
+button:disabled{opacity:.42;cursor:default}
+#invite{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:15px 0;border-top:1px solid var(--line)}
+#invite a,#challenge a{color:var(--green);font-weight:550}
+#challenge{max-width:820px;margin:auto;padding:30px 0;border:0}
+#challenge h1{font-size:clamp(32px,5vw,52px)}
+#challenge h2{font-size:clamp(24px,3.8vw,35px)}
+#challenge p{max-width:70ch}
+#problem{font-size:18px;color:var(--ink);margin-bottom:16px}
+#challenge .reading{background:#edf3e9;padding:18px 22px;overflow-wrap:anywhere}
+#snippet{color:var(--ink);font-size:18px;margin-top:10px}
+#window{white-space:pre-wrap;overflow-wrap:anywhere}
+#challenge details{padding:10px 0 0;margin-top:12px}
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#choices button{text-align:left;padding:8px 10px;overflow-wrap:anywhere}
+#choices b{display:inline-block;width:22px;font-weight:600}
+#choices button[aria-pressed=false]:hover{background:#edf3e9}
+#lock,#again{background:var(--green);color:white}
+#challenge .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+#turn{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+#score{font-variant-numeric:tabular-nums}
+#scorecard{padding:12px 0}
+#pace{padding:5px 8px}
+#desk .passage{font-size:19px;min-height:6.6em}
+@media(min-width:901px){
+#desk article{display:flex;flex-direction:column}
+#desk .passage{flex:1}
+#desk article strong{margin-bottom:2px}
+#desk article small{font-size:12px}
+#desk article .status{margin-top:2px}
+#desk .head{font-size:16px}
+}
+@media(max-width:900px){
+#desk{display:block}
+#monitor{padding:12px 0;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+#monitor .row,#signal{grid-column:1/-1}
+#metrics{border:0;margin:0}
+#desk .passage{font-size:17px}
+}
+@media(max-width:660px){
+header{gap:6px;padding:8px 0}
+nav{width:100%;justify-content:space-between;font-size:15px}
+nav a{padding:9px 4px}
+.hero{padding:12px 0}
+.hero h1{margin:7px 0}
+#desk .passage{font-size:15px;min-height:6em;margin:8px 0}
+#desk article{padding:10px 7px}
+#monitor{display:block;padding:9px 4px}
+#monitor .row{margin-bottom:2px}
+#signal{font-size:18px}
+#metrics{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;padding-top:3px}
+#metrics div{display:block;flex:1}
+#metrics b{display:block}
+#legend{font-size:11px}
+.player{gap:6px;padding:5px 0}
+#stepper{order:3}
+#clock{order:5}
+#pace{order:4}
+#play{min-width:90px;padding:6px 9px}
+#challenge{padding:15px 0}
+#challenge .reading{padding:12px}
+#snippet,#problem{font-size:16px}
+#choices button{font-size:13px;padding:6px}
+#choices b{width:16px}
+}
+#bars{min-height:80px;margin:5px 0;color:var(--muted)}
+.bar:first-child{color:var(--green);font-weight:550}
+#stateText{white-space:pre-wrap;overflow-wrap:anywhere}
+#desk .head{line-height:1.25}
+#monitor .row{align-items:baseline}
+@media(max-width:660px){
+ #bars{min-height:74px}
+ .bar{margin:4px 0}
+ #desk .passage{margin:6px 0;min-height:4.1em}
+ #monitor .row{font-size:14px}
+ #metrics{line-height:1.4}
+ #desk .head time{display:inline-block;margin-left:4px}
+ #desk .head{font-size:13px}
+ #desk article strong{font-size:23px}
+ #challenge .row{margin:10px 0}
+ #turn{padding-top:5px}
+}
 </style>
 </head>
 <body>
-<header><div class="brand">Overthink Brake</div><nav><a href="#results">Results</a><a href="#compare">Compare</a><a href="#method">Method</a></nav></header>
+<header><div class="brand">Overthink Brake</div><nav aria-label="Modes"><a href="#replay">Replay</a><a href="#challenge">Challenge</a><a href="#results">Results</a></nav></header>
 <main>
+<section id="challenge" hidden>
+<small>Three recorded questions · No timer</small>
+<h1>Can you beat <em>Nemotron?</em></h1>
+<p>Choose an answer and apply the brake, or let MiMo think longer. Get more answers right to win. Fewer thinking tokens break a tie.</p>
+<div id="turn">
+<div class="row"><b id="round"></b><small id="score"></small></div>
+<div id="playing">
+<p id="problem"></p>
+<div class="reading">
+<small id="stage"></small>
+<p id="snippet" aria-live="polite"></p>
+<details id="more"><summary>Read the full 2,500-character window</summary><p id="window"></p></details>
+</div>
+<div class="row"><b>Lock in an answer</b><small id="selection">Pick an option</small></div>
+<div id="choices" role="group" aria-label="Answer options"></div>
+<div class="actions"><button id="lock" disabled>Apply brake</button><button id="wait">Let it think</button></div>
+<small>Both players use the same estimated token count at each recorded reply. Your reading time is free. Waiting through the last check keeps MiMo’s final answer.</small>
+</div>
+<div id="reveal" hidden>
+<h2 id="outcome" tabindex="-1"></h2>
+<p id="key"></p>
+<table aria-label="Round comparison"><thead><tr><th>Player</th><th>Answer</th><th>Thinking tokens</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="difference"></p>
+<div id="scorecard" hidden><h2 id="winner"></h2><p id="totals"></p></div>
+<div class="actions"><button id="again"></button></div>
+<a href="#results">Explore all 200 questions →</a>
+</div>
+</div>
+</section>
+<div id="study">
+<div id="replay">
 <div class="hero">
 <small class="eyebrow">Recorded replay · GMI Cloud</small>
 <h1><span id="title"></span><br><em id="subtitle"></em></h1>
-<p>MiMo works through a problem. NVIDIA Nemotron 3.5 Decision watches for the moment MiMo settles on an answer.</p>
+<p>NVIDIA Nemotron 3.5 Decision checks whether MiMo has settled on an answer. Watch it decide when to stop.</p>
 </div>
 <div class="switch"><button id="prev" aria-label="Previous run">←</button><select id="cases" aria-label="Recorded example"></select><button id="next" aria-label="Next run">→</button></div>
-<div class="lanes">
-<article><div class="head">MiMo alone<time></time></div><div class="passage"></div><strong></strong><small>thinking tokens</small><div class="status"></div></article>
-<article><div class="head">With Nemotron<time></time></div><div class="passage"></div><strong></strong><small>thinking tokens</small><div class="status"></div></article>
-</div>
 <div class="player">
 <button id="play">▶　Play run</button>
 <div class="track"><input type="range" id="seek" aria-label="Replay time" min="0" max="1000" value="0"><span id="tick"></span></div>
-<small id="clock"></small><small>Accelerated</small>
+<small id="clock"></small><div id="stepper"><button id="backCheck" aria-label="Previous decision">←</button><button id="nextCheck" aria-label="Next decision">→</button></div>
+<select id="pace" aria-label="Replay duration"><option value="18">18 sec</option><option value="36">36 sec</option><option value="9">9 sec</option></select>
 </div>
+<div id="desk"><div class="lanes">
+<article><div class="head">MiMo alone<time></time></div><div class="passage"></div><strong></strong><small>thinking tokens</small><div class="status"></div></article>
+<article><div class="head">With Nemotron<time></time></div><div class="passage"></div><strong></strong><small>thinking tokens</small><div class="status"></div></article>
+</div>
+<aside id="monitor" aria-label="Nemotron decisions">
+<div class="row"><b>Nemotron 3.5 Decision</b><small id="latency"></small></div>
+<div id="signal"></div>
+<div><div id="bars"></div><small id="legend">90% to stop · Which answer has MiMo settled on?</small></div>
+<div id="metrics">
+<div>Checks sent <b id="sent"></b></div>
+<div>Est. cost with brake <b id="spend"></b></div>
+<div>Est. cost alone <b id="alone"></b></div>
+<div>Tokens avoided <b id="avoided"></b></div>
+</div></aside></div>
 <div id="verdict" aria-live="polite"></div>
+<details id="evidence"><summary id="evidenceLabel">What Nemotron saw</summary><p id="stateText"></p></details>
 <details id="proof"><summary>Inspect the question and Nemotron’s decision</summary>
 <p id="question"></p><ol id="options"></ol><p id="answer"></p><blockquote id="quote"></blockquote>
 <p id="check"></p><p id="checks" class="mono"></p>
 </details>
+<div id="invite"><span>Would you stop sooner?</span><a href="#challenge">Challenge Nemotron →</a></div>
+</div>
 <section id="results">
 <small class="eyebrow">MMLU-Pro</small>
 <h2>Results across 200 questions</h2>
@@ -205,12 +352,12 @@ th:first-child{width:31%}
 <small class="eyebrow">Method & limitations</small>
 <h2>How the replay works</h2>
 <p>We recorded MiMo V2.6 Flash on GMI Cloud. We then gave Nemotron 3.5 Decision the question, options and latest 2,500 characters of reasoning. It chose A–J or “not yet.” The percentage measures how sure it is that MiMo has settled on an option, not whether that option is correct.</p>
-<p>We fixed the rule before testing. Check at 4,000 characters and every 2,000 thereafter. Stop at the first option with at least 90% probability. Otherwise keep MiMo’s answer. Two failed checks came after the selected stop.</p>
+<p>We fixed the rule before testing. The arrows next to the timeline step between recorded decisions. The bars group all remaining answer options as Others. The mark on the leading option is the 90% stop threshold. Check at 4,000 characters and every 2,000 thereafter. Stop at the first option with at least 90% probability. Otherwise keep MiMo’s answer. Two failed checks came after the selected stop.</p>
 <p>Playback compresses recorded time. Excerpts appear when the recorded passage ends. We estimated reasoning counts for 157 standard runs using character shares. A stop includes all recorded reasoning chunks received by the time Nemotron replied. Late checks still cost money but cannot replace a finished answer. Live cancellation and billing were not tested.</p>
 <p>Estimated cost covers thinking at $0.28 per million tokens and checks at $0.05 per million input tokens. The five longest traces account for 38.4% of all thinking. With one run per question, savings may vary.</p>
 </section>
-</main>
-<footer><span>Overthink Brake · GMI Cloud</span><a href="#top">Back to replay ↑</a></footer>
+</div></main>
+<footer><a href="https://github.com/dhmnpunit/overthink-brake-public">Source on GitHub</a><a href="#top">Back to replay ↑</a></footer>
 <script>
 'use strict';
 const data=/*__DATA__*/null;
@@ -224,7 +371,7 @@ const titles=[
  ['A short run.','No need to brake.','Short run'],
  ['A question about B.','The answer was H.','Regex mistake']
 ];
-const lanes=[...document.querySelectorAll('article')], picker=$('cases'), seek=$('seek');
+const lanes=[...document.querySelectorAll('.lanes article')], picker=$('cases'), seek=$('seek');
 let c, position, frame, start, lastMessage;
 
 function clock(t){
@@ -267,11 +414,14 @@ function render(f){
  position=Math.min(1,Math.max(0,f));seek.value=Math.round(position*1000);
  const t=c.think_end_s*position, stop=c.stop, fired=stop&&t>=stop.t;
  const x=position*200,i=Math.floor(x),n=Math.round(c.samples[i]+(x-i)*((c.samples[i+1]??c.samples[i])-c.samples[i]));
+ const alone=fired?Math.max(n,stop.tok):stop?Math.min(n,stop.tok):n;
+ const braked=fired?stop.tok:alone;
+ monitor(t,alone,braked);
  $('clock').textContent=clock(t)+' / '+clock(c.think_end_s);
  seek.setAttribute('aria-valuetext',$('clock').textContent);
  lanes.forEach((lane,k)=>{
    const cut=k&&fired,done=cut||position===1,answer=cut?stop.answer:c.model_final,ok=answer===c.gold;
-   const count=cut?stop.tok:k&&stop?Math.min(n,stop.tok):n;
+   const count=k?braked:alone;
    lane.querySelector('strong').textContent=fmt(count);
    const status=lane.querySelector('.status');
    status.classList.toggle('bad',done&&!ok);
@@ -290,17 +440,23 @@ function pause(){
 function play(){
  if(frame){pause();return}
  if(position===1)render(0);
- start=performance.now()-position*9500;
+ start=performance.now()-position*duration();
  $('play').textContent='Ⅱ　Pause';
  function step(now){
-   render((now-start)/9500);
+   render((now-start)/duration());
    if(position===1)pause();else frame=requestAnimationFrame(step);
  }
  frame=requestAnimationFrame(step);
 }
+$('evidence').ontoggle=()=>{if($('evidence').open&&frame)pause()};
+function duration(){return Number($('pace').value)*1000}
+$('pace').onchange=()=>{if(frame)start=performance.now()-position*duration()};
 function load(index,initial=false){
  pause();
+ $('evidence').open=false;
  picker.selectedIndex=index;c=data.cases[index];
+ checks=c.checks.filter(x=>x.scheduled&&(!c.stop||x.t<c.stop.t)).map(x=>({...x,reply:x.t+x.dt}));
+ lastCheck=-2;
  $('title').textContent=titles[index][0];$('subtitle').textContent=titles[index][1];
  $('question').textContent='MMLU-Pro #'+c.qid+' · '+c.category+' · '+c.question.replaceAll('CO_2','CO₂');
  $('options').replaceChildren(...c.options.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
@@ -376,8 +532,159 @@ $('original').textContent=headline.full_right;
 $('sensitivity').textContent='At the fixed 90% threshold, '+audit.over_requested.length+' runs above the requested 8,000 completion tokens contributed '+pct(audit.saved_by_over_requested/(headline.think_tokens_full-headline.think_tokens_brake))+' of estimated token savings. Across the other '+subset.n+' questions, estimated thinking fell '+subset.thinking_saved_pct+'% and cost fell '+subset.net_saving_pct+'%. Correct answers went from '+subset.full_right+' to '+subset.brake_right+'.';
 $('lowResult').textContent='Low effort used '+pct(1-low.think_tokens_full/headline.think_tokens_full)+' fewer thinking tokens in a separate run. Run lengths vary, so the difference cannot be attributed to the setting alone. Adding Nemotron to those runs reduced thinking by '+low.thinking_saved_pct+'% and estimated cost by '+low.net_saving_pct+'%. Correct answers fell from '+low.full_right+' to '+low.brake_right+'.';
 results(headline);
+let checks=[],lastCheck=-2;
+const money=(tokens,inputs=0)=>'$'+((tokens*data.prices.think_out_per_m+inputs*data.prices.decision_in_per_m)/1e6).toFixed(6);
+function monitor(t,alone,braked){
+ const sent=checks.filter(x=>x.t<=t);
+ const received=sent.filter(x=>x.reply<=t);
+ const check=received.at(-1);
+ const waiting=sent.length>received.length;
+ const stopped=c.stop&&t>=c.stop.t;
+ $('sent').textContent=sent.length;
+ $('spend').textContent=money(braked,sent.reduce((sum,x)=>sum+x.inputs,0));
+ $('alone').textContent=money(alone);
+ $('avoided').textContent=fmt(alone-braked);
+ $('backCheck').disabled=!checks.some(x=>x.reply<t-.01);
+ $('nextCheck').disabled=!checks.some(x=>x.reply>t+.01);
+ const key=received.length+'-'+waiting+'-'+(position===1);
+ if(key===lastCheck)return;
+ lastCheck=key;
+ $('latency').textContent=waiting?'Checking…':check?Math.round(check.dt*1000)+' ms':'';
+ $('signal').textContent=waiting?'Reading the latest reasoning…':check?
+  (stopped?'Stop at '+check.top:'Keep thinking')+' · check '+received.length:
+  checks.length?'First check at 4,000 characters':position===1?'No check needed':'Waiting for first check';
+ $('evidence').hidden=!check;
+ $('evidenceLabel').textContent='What Nemotron saw at check '+received.length;
+ $('stateText').textContent=check?.state||'';
+ $('bars').replaceChildren();
+ if(!check){
+   $('bars').textContent=checks.length?'Watching for an answer…':'This run is shorter than 4,000 characters.';
+   return;
+ }
+ const values=[['Option '+check.top,check.p],['Not yet',check.not_yet],['Others',Math.max(0,1-check.p-check.not_yet)]];
+ for(const [label,value] of values){
+   const line=document.createElement('div'),name=document.createElement('span'),rail=document.createElement('div'),fill=document.createElement('i'),num=document.createElement('span');
+   line.className='bar';name.textContent=label;rail.className='rail';
+   fill.style.width=value*100+'%';rail.append(fill);num.textContent=pct(value);
+   line.append(name,rail,num);$('bars').append(line);
+ }
+}
+function jump(direction){
+ const time=c.think_end_s*position;
+ const target=(direction>0?checks:[...checks].reverse()).find(x=>(x.reply-time)*direction>.01);
+ if(target){render((target.reply+.001)/c.think_end_s);pause()}
+}
+$('backCheck').onclick=()=>jump(-1);
+$('nextCheck').onclick=()=>jump(1);
+
+let roundIndex=0,stepIndex=0,choice=null,historyRows=[];
+function totals(){
+ return historyRows.reduce((s,r)=>({
+   human:s.human+Number(r.correct),model:s.model+Number(r.modelCorrect),
+   used:s.used+r.tokens,modelUsed:s.modelUsed+r.modelTokens
+ }),{human:0,model:0,used:0,modelUsed:0});
+}
+function showScore(){
+ const s=totals();
+ $('score').textContent='Correct · You '+s.human+' / Nemotron '+s.model;
+}
+function showStep(){
+ const q=data.rounds[roundIndex], step=q.steps[stepIndex];
+ choice=null;
+ $('playing').hidden=false;$('reveal').hidden=true;
+ $('round').textContent='Round '+(roundIndex+1)+' of '+data.rounds.length+' · #'+q.qid;
+ showScore();
+ $('problem').textContent=q.question;
+ $('stage').textContent='MiMo · Check '+(stepIndex+1)+' · ~'+fmt(step.tokens)+' thinking tokens';
+ const end=step.window.trimEnd(),tail=end.slice(-290);
+ $('snippet').textContent='…'+tail.slice(tail.indexOf(' ')+1)+'…';
+ $('more').open=false;$('window').textContent=step.window;
+ $('selection').textContent='Pick an option';
+ $('lock').disabled=true;
+ $('wait').textContent=stepIndex===q.steps.length-1?'Let MiMo finish':'Let it think';
+ $('choices').replaceChildren(...q.options.map((value,i)=>{
+   const button=document.createElement('button'),letter=String.fromCharCode(65+i);
+   const tag=document.createElement('b');tag.textContent=letter;
+   button.append(tag,document.createTextNode(' '+value));
+   button.setAttribute('aria-pressed','false');
+   button.onclick=()=>{
+     choice=letter;
+     for(const item of $('choices').children)item.setAttribute('aria-pressed',item===button);
+     $('selection').textContent='Selected '+letter;
+     $('lock').disabled=false;
+   };
+   return button;
+ }));
+}
+function verdict(humanCorrect,modelCorrect,humanTokens,modelTokens){
+ if(humanCorrect!==modelCorrect)return humanCorrect>modelCorrect?1:-1;
+ return Math.sign(modelTokens-humanTokens);
+}
+function finish(waited){
+ const q=data.rounds[roundIndex], ref=q.result;
+ const answer=waited?ref.model_final:choice;
+ const tokens=waited?ref.think_tokens_full:q.steps[stepIndex].tokens;
+ const entry={correct:answer===ref.gold,modelCorrect:ref.answer===ref.gold,tokens,modelTokens:ref.think_tokens_used};
+ historyRows.push(entry);
+ $('playing').hidden=true;$('reveal').hidden=false;
+ showScore();
+ const delta=tokens-ref.think_tokens_used;
+ const outcome=verdict(entry.correct,entry.modelCorrect,tokens,entry.modelTokens);
+ $('outcome').textContent=outcome===0?'A tie this round':outcome>0?'You won this round':'Nemotron won this round';
+ $('key').textContent='Answer key · '+ref.gold+' — '+q.options[ref.gold.charCodeAt(0)-65];
+ $('scores').replaceChildren();
+ for(const [name,pick,count] of [['You',answer,tokens],['Nemotron',ref.answer,ref.think_tokens_used]]){
+   const tr=document.createElement('tr');
+   for(const text of [name,(pick||'No answer')+' · '+(pick===ref.gold?'Correct':'Incorrect'),fmt(count)]){
+     const cell=document.createElement('td');cell.textContent=text;tr.append(cell);
+   }
+   $('scores').append(tr);
+ }
+ $('difference').textContent=(delta===0?'You stopped together.':'You used '+fmt(Math.abs(delta))+(delta<0?' fewer':' more')+' thinking tokens.')+' MiMo finished with '+ref.model_final+' after '+fmt(ref.think_tokens_full)+' tokens.';
+ const last=roundIndex===data.rounds.length-1;
+ $('scorecard').hidden=!last;
+ if(last){
+   const s=totals(),win=verdict(s.human,s.model,s.used,s.modelUsed);
+   $('winner').textContent=win===0?'Overall tie':win>0?'You beat Nemotron':'Nemotron wins overall';
+   $('totals').textContent='You got '+s.human+' right using '+fmt(s.used)+' tokens. Nemotron got '+s.model+' right using '+fmt(s.modelUsed)+'.';
+ }
+ $('again').textContent=last?'Play again':'Next question →';
+ $('outcome').focus();
+}
+$('lock').onclick=()=>{if(choice)finish(false)};
+$('wait').onclick=()=>{
+ if(stepIndex+1===data.rounds[roundIndex].steps.length)finish(true);
+ else{stepIndex++;showStep();$('turn').scrollIntoView()}
+};
+$('again').onclick=()=>{
+ roundIndex=(roundIndex+1)%data.rounds.length;
+ if(!roundIndex)historyRows=[];
+ stepIndex=0;showStep();$('turn').scrollIntoView();
+};
+function route(){
+ const hash=location.hash,challenge=hash==='#challenge';
+ $('challenge').hidden=!challenge;
+ $('study').hidden=challenge;
+ if(challenge){
+   pause();
+   if(!$('round').textContent)showStep();
+   window.scrollTo(0,0);
+ }else{
+   sizePassages();
+   if(['#results','#method','#compare','#hybrid'].includes(hash)){
+     pause();$(hash.slice(1)).scrollIntoView();
+   }else if(hash==='#replay'||hash==='#top'||!hash)window.scrollTo(0,0);
+ }
+ const mode=challenge?'#challenge':['#results','#method','#compare','#hybrid'].includes(hash)?'#results':'#replay';
+ for(const a of document.querySelectorAll('nav a')){
+   if(a.hash===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('hashchange',route);
+
 const first=data.cases.findIndex(v=>location.hash==='#run-'+v.qid);
 load(Math.max(first,0),first<0);
+route();
 document.fonts.ready.then(sizePassages);
 window.addEventListener('resize',sizePassages);
 </script>

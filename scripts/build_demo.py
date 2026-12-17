@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from run_brake import state_for
 import analyze_pilot as ap_  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,6 +103,28 @@ def excerpts(text, times, offsets):
     return selected
 
 
+def challenges(questions, rows, reference):
+    """Use fresh examples outside the seven replays, with no look-ahead in each window."""
+    rounds = []
+    for qid in (7749, 9080, 10057):
+        row, q = rows[qid], questions[qid]
+        trace = json.loads((ROOT / "runs/full" / RUNS[""] / f"{qid}.json").read_text())
+        text = "".join(chunk for _, chunk in trace["reasoning_deltas"])
+        steps = []
+        for check in row["checks"]:
+            end = check["char_end"]
+            if end < 4000 or end % 2000 or check["received_chars"] >= len(text):
+                continue
+            assert check["http_status"] == 200
+            steps.append(dict(end=end, window=text[end-2500:end], tokens=ap_.stop_tokens(row, check)))
+        result = next(p for p in reference if p["qid"] == qid)
+        assert steps and result["early"] and any(s["end"] == result["checkpoint_chars"] for s in steps)
+        question = plain(q["question"]).replace("acompressionalwave", "a compressional wave").replace("1b/in²", "lb/in²")
+        rounds.append(dict(qid=qid, question=question, options=[plain(x) for x in q["options"]],
+                           steps=steps, result=result))
+    return rounds
+
+
 def main():
     qmap = {q["question_id"]: q for q in json.loads((ROOT / "data/full_questions.json").read_text())["questions"]}
     rows = {v: {r["qid"]: r for r in ap_.load(f"runs/full/{name}", "runs/full")} for v, name in RUNS.items()}
@@ -120,11 +143,13 @@ def main():
             top = max((k for k in pr if k != "not_yet"), key=lambda k: pr[k])
             ck = {"tok": ap_.stop_tokens(row, c), "char": c["char_end"], "t": c["thinking_seconds_at"],
                   "dt": c["decision_seconds"], "top": top, "p": pr[top],
-                  "not_yet": round(pr.get("not_yet", 0), 4)}
+                  "not_yet": pr.get("not_yet", 0), "inputs": c["usage"]["input_tokens"]}
             ck["scheduled"] = headline_schedule(ck, len(text))
-            if ck["scheduled"] and stop is None and ck["p"] >= HEADLINE_LINE and c["received_chars"] < len(text):
-                stop = ck
-            checks.append(ck)
+            if ck["scheduled"] and stop is None:
+                ck["state"] = state_for(q, text[:c["char_end"]], 2500)
+                if ck["p"] >= HEADLINE_LINE and c["received_chars"] < len(text):
+                    stop = ck
+                checks.append(ck)
         # Sample recorded chunk times at 0.5% intervals for a compact offline player.
         deltas = tr["reasoning_deltas"]
         times = [d[0] for d in deltas]
@@ -157,12 +182,12 @@ def main():
             "passages": passages,
             "samples": samples, "options": [plain(o) for o in q["options"]],
             "qid": qid, "label": label, "variant": variant, "category": q["category"],
-            "question": plain(q["question"]), "gold": q["answer"],
+            "question": plain(q["question"]).replace("4500 A^°", "4500 Å"), "gold": q["answer"],
             "gold_text": plain(q["options"][LETTERS.index(q["answer"])]),
             "model_final": row["final"], "finish": tr["finish_reason"],
             "think_tokens": row["think_tokens"], "think_end_s": row["think_end_s"],
             "sent_at_utc": tr["sent_at_utc"], "checks": checks,
-            "stop": stop and {"tok": stop["tok"], "t": round(stop["t"] + stop["dt"], 2), "answer": stop["top"],
+            "stop": stop and {"tok": stop["tok"], "t": stop["t"] + stop["dt"], "answer": stop["top"],
                               "p": stop["p"]},
         })
         if stop:
@@ -190,6 +215,7 @@ def main():
     # Keep the exploratory comparisons separate from the primary threshold sweep.
     baselines = json.loads((ROOT / "runs/full/baselines.json").read_text())
     hybrid = json.loads((ROOT / "runs/full/hybrid.json").read_text())
+    data["rounds"] = challenges(qmap, rows[""], per_q)
     data["comparison"] = {}
     for mode in ("standard", "low"):
         b, h = baselines[mode], hybrid[mode]
